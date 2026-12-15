@@ -1,0 +1,19 @@
+# Changelog
+
+What changed in each version. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
+versions follow [Semantic Versioning](https://semver.org/).
+
+## Unreleased
+
+The first version, 1.0.0, has not been released yet.
+
+### Added
+
+- Pairing with a PC by QR code
+- Encrypted connections over USB, Wi-Fi and Bluetooth, with automatic reconnect
+- Screen reading, taps, swipes, typing and screenshots through the accessibility service
+- Notifications, clipboard, files, text messages and calls, each only after you allow it
+- Permanent notification with STOP
+- Set up screen that explains each permission
+- Signed release build
+- Project website

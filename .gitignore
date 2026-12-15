@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.jks
+*.keystore
+captures/
+*.p12
+signing.properties
+node_modules/
+dist/
+.astro/

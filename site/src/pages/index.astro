@@ -1,0 +1,153 @@
+---
+import Command from '../components/Command.astro';
+import Layout from '../layouts/Layout.astro';
+import { desktopSite, docs, mobile } from '../links';
+
+const permissions = [
+  ['Show notifications', 'PhonePilot only runs while you can see its notification, which has STOP.', true],
+  ['Phone control', 'Read the screen, tap, type and take screenshots. Every tool needs it.', true],
+  ['Local network', 'Reach your PC over Wi-Fi. Only newer Android versions ask for this.'],
+  ['Bluetooth', 'Reach your PC without USB or Wi-Fi. It is slower.'],
+  ['Stay connected', 'Keep the connection while the phone sleeps. Uses some battery.'],
+  ['Read notifications', 'List your current notifications.'],
+  ['Files', 'Copy files to and from shared storage, such as Downloads.'],
+  ['Text messages', 'Send a message, after you approve each one on the PC.'],
+  ['Phone calls', 'Start a call, after you approve each one on the PC.'],
+] as const;
+---
+
+<Layout>
+  <section class="hero">
+    <div>
+      <h1>Your phone, ready for your AI.</h1>
+      <p class="lede">
+        The Android app for PhonePilot. It connects your phone to your own PC, so an AI assistant
+        there can see and use it. You choose what it may do, and STOP is always one tap away.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install</a>
+        <a class="btn" href={desktopSite}>Get the PC app</a>
+        <a class="btn" href={mobile}>View on GitHub</a>
+      </div>
+    </div>
+    <figure>
+      <div class="phone" aria-hidden="true">
+        <p class="title">PhonePilot</p>
+        <p class="status"><strong>Connected to My PC</strong> Over Wi-Fi</p>
+        <p class="stop">STOP</p>
+        <p><strong>Recent actions</strong></p>
+        <ul>
+          <li><span>tap</span><span>done, 14:32:10</span></li>
+          <li><span>screenshot</span><span>done, 14:32:08</span></li>
+          <li><span>open app</span><span>done, 14:32:05</span></li>
+        </ul>
+      </div>
+      <figcaption>The home screen shows the connection and what the PC did.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">Install</h2>
+    <div class="grid wide">
+      <div class="card">
+        <h3>1. Get the app</h3>
+        <p>Android 11 or newer. It is installed directly, not from Google Play.</p>
+        <ol class="steps">
+          <li>
+            On the phone, download the <strong>.apk</strong> from the <a href={`${mobile}/releases`}>releases</a>.
+          </li>
+          <li>Open it. Android may ask you to allow installs from your browser or file app.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>2. Get the PC app</h3>
+        <p>The phone app does nothing without it. It needs Windows 10 (2004 or newer) or 11.</p>
+        <ol class="steps">
+          <li>Install <a href={desktopSite}>PhonePilot on your PC</a> and open it.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>3. Set up</h3>
+        <p>The app explains each permission and opens the right page.</p>
+        <ol class="steps">
+          <li>
+            Tap <strong>Set up</strong>, allow notifications and turn on <strong>Phone control</strong>.
+          </li>
+          <li>
+            Android says “Restricted setting”? Open App info, tap the three dots and choose <strong
+              >Allow restricted settings</strong
+            >.
+          </li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>4. Pair</h3>
+        <p>By USB, on the same Wi-Fi, or with Bluetooth.</p>
+        <ol class="steps">
+          <li>On the PC, press <strong>Pair a phone</strong>.</li>
+          <li>On the phone, tap <strong>Pair with a PC</strong> and scan the code.</li>
+          <li>Check the PC’s name before you accept.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">
+      Need more help? Read the <a href={`${docs}/SETUP_GUIDE.md`}>full setup guide</a> or <a
+        href={`${docs}/TROUBLESHOOTING.md`}>troubleshooting</a
+      >.
+    </p>
+    <div class="card">
+      <h3>Build it yourself</h3>
+      <p>Needs Git, JDK 21, the Android SDK and a phone with USB debugging. In PowerShell:</p>
+      <Command text="git clone https://github.com/axcel-blade/PhonePilot-Mobile.git" />
+      <Command text="cd PhonePilot-Mobile" />
+      <Command text=".\gradlew.bat installDebug" />
+      <p class="note">
+        This installs a test build. Details: <a href={`${mobile}#develop`}>develop</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="permissions" aria-labelledby="permissions-h">
+    <h2 id="permissions-h">You choose the permissions</h2>
+    <div class="grid">
+      {
+        permissions.map(([title, why, needed]) => (
+          <div class="card">
+            <h3>{title}</h3>
+            <p>{why}</p>
+            <p class="note">{needed ? 'Needed' : 'Optional'}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="control-h">
+    <h2 id="control-h">You stay in control</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>STOP</h3>
+        <p>In the app and in the notification. It blocks everything until you lift it, even after a restart.</p>
+      </div>
+      <div class="card">
+        <h3>Never hidden</h3>
+        <p>PhonePilot only connects while its notification is allowed.</p>
+      </div>
+      <div class="card">
+        <h3>Only your PC</h3>
+        <p>
+          Phone and PC check each other and encrypt everything. There is no PhonePilot cloud and no telemetry.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Off limits</h3>
+        <p>The PC cannot operate PhonePilot itself, so only you can pair, unpair or lift STOP.</p>
+      </div>
+    </div>
+    <p class="note">
+      What the PC reads, such as a screenshot, goes to your AI client and its provider. Please read <a
+        href={`${docs}/SECURITY.md`}>what PhonePilot cannot protect against</a
+      >.
+    </p>
+  </section>
+</Layout>
