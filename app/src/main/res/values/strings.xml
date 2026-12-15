@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">PhonePilot</string>
+    <string name="channel_name">Connection</string>
+    <string name="control_description">Lets your paired PC read the screen, tap, type and take screenshots on this phone. You can stop it at any time with STOP in the PhonePilot notification or app.</string>
+    <string name="stop">STOP</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_waiting">Looking for %1$s</string>
+    <string name="status_connected">Connected to %1$s over %2$s</string>
+    <string name="notification_running">Your PC can control this phone.</string>
+    <string name="notification_stopped">The PC cannot do anything. Tap to allow it again.</string>
+    <string name="problem_notifications">PhonePilot only connects while its notification can be shown. Allow notifications under Set up.</string>
+    <string name="problem_unpaired">%1$s no longer recognises this phone. Pair again to use it.</string>
+    <string name="problem_boot">Open PhonePilot once after restarting the phone to connect.</string>
+</resources>
