@@ -1,0 +1,8 @@
+<!-- Drawn in Illustrator: design/icons.ai in PhonePilot-Desktop, artboard "glyph". -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.11" android:scaleY="0.11" android:translateX="25.84" android:translateY="25.84">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M220,446h72c5.5,0,10-4.5,10-10h0c0-5.5-4.5-10-10-10h-72c-5.5,0-10,4.5-10,10h0C210,441.5,214.5,446,220,446ZM346,146l-180,71,78,31,31,78L346,146ZM120,442V70c0-29.7,24.3-54,54-54h164c29.7,0,54,24.3,54,54v372c0,29.7-24.3,54-54,54h-164C144.3,496,120,471.7,120,442Z" />
+    </group>
+</vector>
