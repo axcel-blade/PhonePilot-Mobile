@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.phonepilot.PhonePilot
 import app.phonepilot.service.ConnectionService
+import app.phonepilot.update.Updates
 import java.text.DateFormat
 import java.util.Date
 
@@ -61,6 +62,7 @@ class MainActivity : ComponentActivity() {
         // The owner may be coming back from a settings page.
         PhonePilot.refreshAccess()
         ConnectionService.start(this)
+        Updates.checkIfDue()
     }
 }
 
@@ -112,6 +114,7 @@ private fun HomePage(onSetup: () -> Unit, onPair: () -> Unit) {
         StatusCard()
         problem?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         if (pc != null) StopButton(stopped)
+        UpdateCard()
         SetupSummary(onSetup)
         if (pc == null) {
             Button(onPair, Modifier.fillMaxWidth()) { Text("Pair with a PC") }

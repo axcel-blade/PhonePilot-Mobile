@@ -18,6 +18,10 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Pairing: scanning the QR code -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Updating itself. Android still asks the owner every time. The rule is about Google Play. -->
+    <uses-permission
+        android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:ignore="RequestInstallPackagesPolicy" />
     <!-- Optional tools. Each one is only asked for on the Set up page. -->
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
@@ -93,6 +97,10 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <receiver
+            android:name=".update.UpdateReceiver"
+            android:exported="false" />
 
         <receiver
             android:name=".service.BootReceiver"

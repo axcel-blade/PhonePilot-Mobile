@@ -193,7 +193,9 @@ fun SetupPage(onDone: () -> Unit) {
                 }
             }
         }
+        UpdateSettings()
         Button(onDone, Modifier.fillMaxWidth()) { Text("Done") }
+        Credit()
     }
 }
 
