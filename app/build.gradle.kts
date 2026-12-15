@@ -17,8 +17,8 @@ android {
         applicationId = "app.phonepilot"
         minSdk = 30
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.1.0"
     }
     // Without the key, the release APK stays unsigned and Android refuses to install it.
     if (signingFile.exists()) {
