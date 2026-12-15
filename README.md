@@ -54,6 +54,12 @@ It is slower: screenshots are smaller, and only small files can be copied.
 - Unpairing on the phone deletes its key. The PC then lists the phone as offline until you press
   **Unpair** there.
 
+## Updates
+
+PhonePilot asks GitHub for a new release at most once a day and shows it on the home screen. Nothing is downloaded
+until you tap **Update**, and Android asks you before it installs. You can turn this off under **Set up**. Version
+1.0.0 cannot update itself yet, so install the next `.apk` by hand once.
+
 ## Develop
 
 You need JDK 21 and the Android SDK (platform 37).
@@ -97,7 +103,9 @@ published automatically.
    .\gradlew.bat assembleRelease
    ```
 
-The result is `app/build/outputs/apk/release/app-release.apk`.
+The result is `app/build/outputs/apk/release/app-release.apk`. To publish it, name it `PhonePilot-<version>.apk` and
+attach it to a release with the tag `v<version>`. The app only finds updates with exactly these names. Without a
+higher `versionCode`, Android may refuse the update.
 
 ## Help and contributing
 
@@ -107,3 +115,10 @@ The result is `app/build/outputs/apk/release/app-release.apk`.
 - [What changed](CHANGELOG.md)
 
 Released under the [MIT License](LICENSE).
+
+<a href="https://github.com/axcel-blade">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/public/axcel-blade-white.svg">
+    <img src="site/public/axcel-blade-black.svg" width="190" alt="Developed by Axcel Blade">
+  </picture>
+</a>

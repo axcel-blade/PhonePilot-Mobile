@@ -8,6 +8,7 @@ import app.phonepilot.net.Link
 import app.phonepilot.net.Pc
 import app.phonepilot.net.PhoneIdentity
 import app.phonepilot.tools.Access
+import app.phonepilot.update.Updates
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -102,6 +103,7 @@ class PhonePilotApp : Application() {
     override fun onCreate() {
         super.onCreate()
         PhonePilot.start(this)
+        Updates.start(this)
         PhonePilot.refreshAccess()
     }
 }

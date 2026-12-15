@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">PhonePilot</string>
     <string name="channel_name">Connection</string>
+    <string name="channel_updates">Updates</string>
+    <string name="update_title">PhonePilot %1$s is available</string>
+    <string name="update_text">Tap to update. Nothing is installed until you choose to.</string>
     <string name="control_description">Lets your paired PC read the screen, tap, type and take screenshots on this phone. You can stop it at any time with STOP in the PhonePilot notification or app.</string>
     <string name="stop">STOP</string>
     <string name="status_stopped">Stopped</string>
