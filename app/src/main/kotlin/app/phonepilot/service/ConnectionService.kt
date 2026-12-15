@@ -40,6 +40,7 @@ import app.phonepilot.protocol.string
 import app.phonepilot.tools.Access
 import app.phonepilot.tools.ToolRunner
 import app.phonepilot.ui.MainActivity
+import app.phonepilot.update.Updates
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -138,6 +139,12 @@ class ConnectionService : Service() {
             while (true) {
                 bluetooth.value = Bluetooth.isOn(this@ConnectionService)
                 delay(15_000)
+            }
+        }
+        scope.launch {
+            while (true) {
+                Updates.checkIfDue()
+                delay(60 * 60_000)
             }
         }
         scope.launch {

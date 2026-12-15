@@ -3,9 +3,16 @@
 What changed in each version. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [1.1.0](https://github.com/axcel-blade/PhonePilot-Mobile/releases/tag/v1.1.0) - 2026-12-15
 
-The first version, 1.0.0, has not been released yet.
+### Added
+
+- Updates: PhonePilot tells you about a new release on GitHub, and installs it when you tap Update
+- The Axcel Blade logo on the Set up page
+
+## [1.0.0](https://github.com/axcel-blade/PhonePilot-Mobile/releases/tag/v1.0.0) - 2026-12-15
+
+The first version.
 
 ### Added
 
